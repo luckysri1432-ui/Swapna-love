@@ -1,123 +1,142 @@
 <!DOCTYPE html>
-<html lang="te">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Swapna ❤️</title>
+<title>For Swapna ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
 body{
   margin:0;
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  background:linear-gradient(135deg,#ff758c,#ff7eb3);
-  font-family:'Segoe UI',sans-serif;
-  text-align:center;
+  font-family: 'Segoe UI', sans-serif;
+  background:black;
   color:white;
+  text-align:center;
+  overflow:hidden;
 }
 
-.card{
-  background:rgba(255,255,255,0.18);
-  padding:30px;
-  border-radius:22px;
-  max-width:380px;
-  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+.container{
+  position:relative;
+  z-index:2;
+  padding-top:60px;
 }
 
 img{
   width:220px;
-  border-radius:18px;
-  margin-bottom:20px;
-  box-shadow:0 6px 18px rgba(0,0,0,0.4);
+  border-radius:20px;
+  box-shadow:0 0 20px pink;
 }
 
 h1{
-  font-size:2em;
-  margin-bottom:10px;
-}
-
-p{
-  font-size:1.15em;
-  line-height:1.7;
-  margin-bottom:25px;
+  margin-top:20px;
+  color:pink;
 }
 
 button{
-  padding:12px 26px;
-  font-size:1em;
+  padding:12px 25px;
+  margin:15px;
+  font-size:18px;
   border:none;
   border-radius:30px;
   cursor:pointer;
-  margin:8px;
 }
 
-.yes{
-  background:#00e676;
-  color:#004d40;
-}
+.yes{ background:#ff4081; color:white; }
+.no{ background:#444; color:white; }
 
-.no{
-  background:#ff5252;
-  color:white;
-  position:relative;
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:1;
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<canvas id="fireworks"></canvas>
 
-  <!-- PHOTO -->
-  <img src="photo.jpg" alt="Our Love">
-
+<div class="container">
+  <img src="photo.jpg" alt="Love Photo">
   <h1>Swapna ❤️</h1>
+  <p>Na life lo most special person nuvve 💖<br>
+  Will you be mine forever? 💍</p>
 
-  <p>
-    నువ్వు నా జీవితంలోకి వచ్చిన రోజునుంచి  
-    నా ప్రతి క్షణం అర్థవంతంగా మారింది 💕<br><br>
-
-    నా నవ్వుకి కారణం నువ్వే,  
-    నా బలానికి అర్థం నువ్వే ❤️<br><br>
-
-    నా ప్రతి రేపు నీతోనే గడపాలనుంది…<br>
-    నా జీవితాంతం నా తోడు గా ఉంటావా? 💍
-  </p>
-
-  <button class="yes" onclick="yesClick()">YES 😍</button>
-  <button class="no" onmouseover="moveNo(this)">NO 🙈</button>
-
+  <button class="yes" onclick="yesClick()">YES</button>
+  <button class="no" onclick="alert('Think again 😜')">NO</button>
 </div>
 
 <script>
-function yesClick(){
-  document.body.innerHTML = `
-  <div style="
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:linear-gradient(135deg,#43cea2,#185a9d);
-    color:white;
-    font-family:'Segoe UI',sans-serif;
-    text-align:center;
-    padding:20px;
-  ">
-    <div>
-      <h1>Swapna YES చెప్పింది 💖</h1>
-      <p style="font-size:1.4em;">
-        నిన్ను ప్రేమించడం నా జీవితంలో  
-        తీసుకున్న అతి అందమైన నిర్ణయం ❤️<br><br>
-        Forever Together 💍💑
-      </p>
-    </div>
-  </div>`;
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let fireworks = [];
+
+function Firework(){
+  this.x = Math.random()*canvas.width;
+  this.y = canvas.height;
+  this.vy = Math.random()*-6-3;
+  this.size = Math.random()*3+2;
+  this.explodeY = Math.random()*canvas.height/2;
 }
 
-function moveNo(btn){
-  btn.style.left = Math.random()*70 + "vw";
-  btn.style.top  = Math.random()*70 + "vh";
+Firework.prototype.update = function(){
+  this.y += this.vy;
+  if(this.y < this.explodeY){
+    for(let i=0;i<30;i++){
+      fireworks.push(new Particle(this.x,this.y));
+    }
+    return false;
+  }
+  return true;
+}
+
+Firework.prototype.draw = function(){
+  ctx.fillStyle="white";
+  ctx.beginPath();
+  ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+  ctx.fill();
+}
+
+function Particle(x,y){
+  this.x=x;
+  this.y=y;
+  this.vx=Math.random()*6-3;
+  this.vy=Math.random()*6-3;
+  this.life=60;
+}
+
+Particle.prototype.update=function(){
+  this.x+=this.vx;
+  this.y+=this.vy;
+  this.life--;
+  return this.life>0;
+}
+
+Particle.prototype.draw=function(){
+  ctx.fillStyle="pink";
+  ctx.beginPath();
+  ctx.arc(this.x,this.y,2,0,Math.PI*2);
+  ctx.fill();
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(Math.random()<0.05) fireworks.push(new Firework());
+  fireworks = fireworks.filter(f=>f.update());
+  fireworks.forEach(f=>f.draw());
+  requestAnimationFrame(animate);
+}
+animate();
+
+function yesClick(){
+  alert("I love you Swapna 💖 Forever!");
+  window.location.href =
+  "https://wa.me/?text=Swapna%20❤️%0ANee%20kosam%20special%20website%20chesanu%20💖%0AWill%20you%20marry%20me%20💍%0A" +
+  window.location.href;
 }
 </script>
 
